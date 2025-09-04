@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Croatia Apartments - Luksuzni apartmani uz more</title>
+    <meta name="description" content="Rezervirajte luksuzne apartmane uz hrvatsku obalu. Split, Dubrovnik, Hvar - nezaboravan odmor uz more s vrhunskim sadržajima." />
+    <meta name="author" content="Croatia Apartments" />
+    <meta name="keywords" content="apartmani hrvatska, apartmani split, apartmani dubrovnik, apartmani hvar, apartmani uz more, rezervacija apartmana" />
+
+    <meta property="og:title" content="Croatia Apartments - Luksuzni apartmani uz more" />
+    <meta property="og:description" content="Rezervirajte luksuzne apartmane uz hrvatsku obalu. Split, Dubrovnik, Hvar - nezaboravan odmor uz more s vrhunskim sadržajima." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@croatia_apartments" />
+    <meta name="twitter:title" content="Croatia Apartments - Luksuzni apartmani uz more" />
+    <meta name="twitter:description" content="Rezervirajte luksuzne apartmane uz hrvatsku obalu." />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: rgb(249 250 251);
+            --foreground: rgb(30 41 59);
+            --card: rgb(255 255 255);
+            --primary: rgb(14 165 233);
+            --primary-hover: rgb(2 132 199);
+            --secondary: rgb(245 158 11);
+            --muted: rgb(241 245 249);
+            --muted-foreground: rgb(100 116 139);
+            --accent: rgb(186 230 253);
+            --border: rgb(226 232 240);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Navigation */
+        .nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--foreground);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #0ea5e9);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--foreground);
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0ea5e9 50%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.2);
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        /* Apartment specific styles */
+        .apartment-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .apartment-rating {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .apartment-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .feature-tag {
+            background-color: var(--accent);
+            color: var(--foreground);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Booking form */
+        .booking-form {
+            background-color: var(--card);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 100px;
+        }
+
+        /* Admin styles */
+        .admin-card {
+            border: 2px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .status-pending {
+            color: var(--secondary);
+        }
+
+        .status-confirmed {
+            color: #10b981;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 40px 0;
+            }
+        }
+
+        /* Success page */
+        .success-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #10b981;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+        }
+
+        .footer {
+    background-color: var(--foreground);
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+.footer p {
+    margin: 5px 0;
+}
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#home" class="logo" onclick="showPage('home')">
+                <div class="logo-icon">CA</div>
+                <span class="logo-text">Croatia Apartments</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link" onclick="showPage('home')">🏠 Početna</a></li>
+                <li><a href="#about" class="nav-link" onclick="showPage('about')">👥 O nama</a></li>
+                <li><a href="#contact" class="nav-link" onclick="showPage('contact')">📞 Kontakt</a></li>
+                <li><a href="#login" class="nav-link" onclick="showPage('login')">🔐 Prijava</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Pronađite savršen odmor u Hrvatskoj</h1>
+                <p>Luksuzni smještaj uz more s nezaboravnim pogledima</p>
+                <button class="btn btn-secondary" onclick="document.getElementById('apartments').scrollIntoView()">
+                    Istražite apartmane
+                </button>
+            </div>
+        </section>
+
+        <!-- Apartments Section -->
+        <section id="apartments" class="section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 60px;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Naši apartmani</h2>
+                    <p style="font-size: 1.1rem; color: var(--muted-foreground);">
+                        Odaberite između naših prekrasno uređenih apartmana, svaki s jedinstvenim karakterom
+                    </p>
+                </div>
+
+                <div class="grid grid-3">
+                    <!-- Apartment 1 -->
+                    <div class="card">
+                        <div style="position: relative;">
+                            <img src="src/assets/apartment-1.jpg" alt="Luksuzni apartman uz more" class="apartment-image">
+                            <div class="apartment-rating">⭐ 4.9 (127)</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                <div>
+                                    <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Luksuzni apartman uz more</h3>
+                                    <p style="color: var(--muted-foreground); font-size: 0.9rem;">📍 Split, Hrvatska</p>
+                                </div>
+                                <div class="price">€120/noć</div>
+                            </div>
+                            <p style="color: var(--muted-foreground); margin-bottom: 16px; font-size: 0.9rem;">
+                                Moderan apartman s panoramskim pogledom na Jadransko more i luksuznim sadržajima.
+                            </p>
+                            <div class="apartment-features">
+                                <span class="feature-tag">👥 2-4 osobe</span>
+                                <span class="feature-tag">📶 Wi-Fi</span>
+                                <span class="feature-tag">🚗 Parking</span>
+                                <span class="feature-tag">🌊 Pogled na more</span>
+                            </div>
+                            <button class="btn btn-primary btn-full" onclick="showApartment(1)">
+                                Rezerviraj sada
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Apartment 2 -->
+                    <div class="card">
+                        <div style="position: relative;">
+                            <img src="src/assets/apartment-2.jpg" alt="Romantičan apartman s terasom" class="apartment-image">
+                            <div class="apartment-rating">⭐ 4.8 (89)</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                <div>
+                                    <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Romantičan apartman s terasom</h3>
+                                    <p style="color: var(--muted-foreground); font-size: 0.9rem;">📍 Dubrovnik, Hrvatska</p>
+                                </div>
+                                <div class="price">€95/noć</div>
+                            </div>
+                            <p style="color: var(--muted-foreground); margin-bottom: 16px; font-size: 0.9rem;">
+                                Udoban apartman s privatnom terasom i prekrasnim pogledom na obalu.
+                            </p>
+                            <div class="apartment-features">
+                                <span class="feature-tag">👥 2 osobe</span>
+                                <span class="feature-tag">📶 Wi-Fi</span>
+                                <span class="feature-tag">🏡 Terasa</span>
+                                <span class="feature-tag">❄️ Klimatizacija</span>
+                            </div>
+                            <button class="btn btn-primary btn-full" onclick="showApartment(2)">
+                                Rezerviraj sada
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Apartment 3 -->
+                    <div class="card">
+                        <div style="position: relative;">
+                            <img src="src/assets/apartment-3.jpg" alt="Tradicionalni kameni apartman" class="apartment-image">
+                            <div class="apartment-rating">⭐ 4.7 (156)</div>
+                        </div>
+                        <div class="card-content">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                <div>
+                                    <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Tradicionalni kameni apartman</h3>
+                                    <p style="color: var(--muted-foreground); font-size: 0.9rem;">📍 Hvar, Hrvatska</p>
+                                </div>
+                                <div class="price">€85/noć</div>
+                            </div>
+                            <p style="color: var(--muted-foreground); margin-bottom: 16px; font-size: 0.9rem;">
+                                Šarmantni apartman u tradicionalnoj kamenoj arhitekturi s privatnim dvorištem.
+                            </p>
+                            <div class="apartment-features">
+                                <span class="feature-tag">👥 2-6 osoba</span>
+                                <span class="feature-tag">📶 Wi-Fi</span>
+                                <span class="feature-tag">🏡 Dvorište</span>
+                                <span class="feature-tag">🍳 Kuhinja</span>
+                            </div>
+                            <button class="btn btn-primary btn-full" onclick="showApartment(3)">
+                                Rezerviraj sada
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section" style="background-color: var(--muted);">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 40px;">Zašto odabrati nas?</h2>
+                <div class="grid grid-3">
+                    <div style="text-align: center;">
+                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary), #0ea5e9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 32px;">📍</div>
+                        <h3 style="font-size: 1.2rem; margin-bottom: 12px;">Idealne lokacije</h3>
+                        <p style="color: var(--muted-foreground);">
+                            Svi apartmani su smješteni na najljepšim lokacijama uz hrvatsku obalu
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary), #0ea5e9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 32px;">⭐</div>
+                        <h3 style="font-size: 1.2rem; margin-bottom: 12px;">Vrhunska kvaliteta</h3>
+                        <p style="color: var(--muted-foreground);">
+                            Luksuzno opremljeni apartmani s najmodernijim sadržajima
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary), #0ea5e9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 32px;">👥</div>
+                        <h3 style="font-size: 1.2rem; margin-bottom: 12px;">Izvrsna usluga</h3>
+                        <p style="color: var(--muted-foreground);">
+                            Naš tim je dostupan 24/7 za sva vaša pitanja i potrebe
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Apartment Detail Pages -->
+    <div id="apartment-1" class="page">
+        <section class="section">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start;">
+                    <div>
+                        <img src="src/assets/apartment-1.jpg" alt="Luksuzni apartman uz more" style="width: 100%; border-radius: 12px; margin-bottom: 30px;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 16px;">Luksuzni apartman uz more</h1>
+                        <p style="font-size: 1.1rem; color: var(--muted-foreground); margin-bottom: 20px;">📍 Split, Hrvatska</p>
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 30px;">
+                            <span style="background: rgba(255, 193, 7, 0.1); padding: 4px 12px; border-radius: 20px;">⭐ 4.9 (127 recenzija)</span>
+                            <span class="price" style="font-size: 2rem;">€120/noć</span>
+                        </div>
+                        <p style="line-height: 1.8; margin-bottom: 30px;">
+                            Dobrodošli u naš luksuzni apartman s panoramskim pogledom na kristalno plavo Jadransko more. 
+                            Ovaj moderno uređeni apartman pruža savršenu kombinaciju komfora i elegancije, idealan za 
+                            nezaboravan odmor uz hrvatsku obalu. Apartman je potpuno klimatiziran i opremljen najmodernijim sadržajima.
+                        </p>
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Sadržaji</h3>
+                            <div class="apartment-features">
+                                <span class="feature-tag">👥 2-4 osobe</span>
+                                <span class="feature-tag">📶 Besplatan Wi-Fi</span>
+                                <span class="feature-tag">🚗 Besplatan parking</span>
+                                <span class="feature-tag">🌊 Pogled na more</span>
+                                <span class="feature-tag">❄️ Klimatizacija</span>
+                                <span class="feature-tag">🍳 Potpuno opremljena kuhinja</span>
+                                <span class="feature-tag">📺 Smart TV</span>
+                                <span class="feature-tag">🏖️ 50m od plaže</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Booking Form -->
+                    <div class="booking-form">
+                        <h3 style="margin-bottom: 20px;">Rezervirajte svoj boravak</h3>
+                        <form onsubmit="submitBooking(event, 1)">
+                            <div class="form-group">
+                                <label class="form-label">Datum dolaska</label>
+                                <input type="date" class="form-input" name="checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Datum odlaska</label>
+                                <input type="date" class="form-input" name="checkout" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Broj gostiju</label>
+                                <select class="form-input" name="guests" required>
+                                    <option value="">Odaberite broj gostiju</option>
+                                    <option value="1">1 gost</option>
+                                    <option value="2">2 gosta</option>
+                                    <option value="3">3 gosta</option>
+                                    <option value="4">4 gosta</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Ime i prezime</label>
+                                <input type="text" class="form-input" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telefon</label>
+                                <input type="tel" class="form-input" name="phone" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                Rezerviraj sada
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Apartment 2 Detail -->
+    <div id="apartment-2" class="page">
+        <section class="section">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start;">
+                    <div>
+                        <img src="src/assets/apartment-2.jpg" alt="Romantičan apartman s terasom" style="width: 100%; border-radius: 12px; margin-bottom: 30px;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 16px;">Romantičan apartman s terasom</h1>
+                        <p style="font-size: 1.1rem; color: var(--muted-foreground); margin-bottom: 20px;">📍 Dubrovnik, Hrvatska</p>
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 30px;">
+                            <span style="background: rgba(255, 193, 7, 0.1); padding: 4px 12px; border-radius: 20px;">⭐ 4.8 (89 recenzija)</span>
+                            <span class="price" style="font-size: 2rem;">€95/noć</span>
+                        </div>
+                        <p style="line-height: 1.8; margin-bottom: 30px;">
+                            Udoban i romantičan apartman s privatnom terasom i prekrasnim pogledom na dubrovačku obalu. 
+                            Savršen za parove koji traže intimno utočište u srcu Dubrovnika. Apartman kombinira 
+                            tradicionalnu arhitekturu s modernim sadržajima.
+                        </p>
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Sadržaji</h3>
+                            <div class="apartment-features">
+                                <span class="feature-tag">👥 2 osobe</span>
+                                <span class="feature-tag">📶 Besplatan Wi-Fi</span>
+                                <span class="feature-tag">🏡 Privatna terasa</span>
+                                <span class="feature-tag">❄️ Klimatizacija</span>
+                                <span class="feature-tag">🍳 Kuhinja</span>
+                                <span class="feature-tag">📺 TV</span>
+                                <span class="feature-tag">🏛️ Blizu Stare Gradske jezgre</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Booking Form -->
+                    <div class="booking-form">
+                        <h3 style="margin-bottom: 20px;">Rezervirajte svoj boravak</h3>
+                        <form onsubmit="submitBooking(event, 2)">
+                            <div class="form-group">
+                                <label class="form-label">Datum dolaska</label>
+                                <input type="date" class="form-input" name="checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Datum odlaska</label>
+                                <input type="date" class="form-input" name="checkout" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Broj gostiju</label>
+                                <select class="form-input" name="guests" required>
+                                    <option value="">Odaberite broj gostiju</option>
+                                    <option value="1">1 gost</option>
+                                    <option value="2">2 gosta</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Ime i prezime</label>
+                                <input type="text" class="form-input" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telefon</label>
+                                <input type="tel" class="form-input" name="phone" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                Rezerviraj sada
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Apartment 3 Detail -->
+    <div id="apartment-3" class="page">
+        <section class="section">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start;">
+                    <div>
+                        <img src="src/assets/apartment-3.jpg" alt="Tradicionalni kameni apartman" style="width: 100%; border-radius: 12px; margin-bottom: 30px;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 16px;">Tradicionalni kameni apartman</h1>
+                        <p style="font-size: 1.1rem; color: var(--muted-foreground); margin-bottom: 20px;">📍 Hvar, Hrvatska</p>
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 30px;">
+                            <span style="background: rgba(255, 193, 7, 0.1); padding: 4px 12px; border-radius: 20px;">⭐ 4.7 (156 recenzija)</span>
+                            <span class="price" style="font-size: 2rem;">€85/noć</span>
+                        </div>
+                        <p style="line-height: 1.8; margin-bottom: 30px;">
+                            Šarmantni apartman u tradicionalnoj kamenoj arhitekturi s privatnim dvorištem. 
+                            Smješten u srcu Hvara, ovaj apartman pruža autentično iskustvo dalmatinskog života 
+                            uz sve moderne sadržaje potrebne za ugodan boravak.
+                        </p>
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Sadržaji</h3>
+                            <div class="apartment-features">
+                                <span class="feature-tag">👥 2-6 osoba</span>
+                                <span class="feature-tag">📶 Besplatan Wi-Fi</span>
+                                <span class="feature-tag">🏡 Privatno dvorište</span>
+                                <span class="feature-tag">🍳 Potpuno opremljena kuhinja</span>
+                                <span class="feature-tag">📺 TV</span>
+                                <span class="feature-tag">🏛️ Tradicijska kamena arhitektura</span>
+                                <span class="feature-tag">🌿 Mediteranski vrt</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Booking Form -->
+                    <div class="booking-form">
+                        <h3 style="margin-bottom: 20px;">Rezervirajte svoj boravak</h3>
+                        <form onsubmit="submitBooking(event, 3)">
+                            <div class="form-group">
+                                <label class="form-label">Datum dolaska</label>
+                                <input type="date" class="form-input" name="checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Datum odlaska</label>
+                                <input type="date" class="form-input" name="checkout" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Broj gostiju</label>
+                                <select class="form-input" name="guests" required>
+                                    <option value="">Odaberite broj gostiju</option>
+                                    <option value="1">1 gost</option>
+                                    <option value="2">2 gosta</option>
+                                    <option value="3">3 gosta</option>
+                                    <option value="4">4 gosta</option>
+                                    <option value="5">5 gostiju</option>
+                                    <option value="6">6 gostiju</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Ime i prezime</label>
+                                <input type="text" class="form-input" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telefon</label>
+                                <input type="tel" class="form-input" name="phone" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                Rezerviraj sada
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 60px;">
+                    <h1 style="font-size: 3rem; margin-bottom: 20px;">O nama</h1>
+                    <p style="font-size: 1.2rem; color: var(--muted-foreground);">
+                        Vaši partneri za nezaboravan odmor u Hrvatskoj
+                    </p>
+                </div>
+
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 60px;">
+                    <div>
+                        <h2 style="font-size: 2rem; margin-bottom: 24px;">Naša priča</h2>
+                        <p style="line-height: 1.8; margin-bottom: 20px;">
+                            Croatia Apartments osnovana je 2018. godine s vizijom pružanja iznimnih smještajnih iskustava 
+                            duž prekrasne hrvatske obale. Naša strast za gostoprimstvo i duboko poznavanje lokalne kulture 
+                            čini nas idealnim partnerom za vaš savršen odmor.
+                        </p>
+                        <p style="line-height: 1.8; margin-bottom: 20px;">
+                            Odabiremo samo najkvalitetnije apartmane na najljepšim lokacijama, od šarmantnog Splita 
+                            do povijesnog Dubrovnika i idiličnog Hvara. Svaki apartman je pažljivo odabran i opremljen 
+                            kako bi našim gostima pružio maksimalan komfor i autentično hrvatsko iskustvo.
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 200px; height: 200px; background: var(--accent); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                            🏛️
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: var(--muted); padding: 40px; border-radius: 12px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-size: 1.8rem; margin-bottom: 30px;">Naše vrijednosti</h3>
+                    <div class="grid grid-3">
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 16px;">🌟</div>
+                            <h4 style="margin-bottom: 12px;">Kvaliteta</h4>
+                            <p style="color: var(--muted-foreground);">Pružamo samo najkvalitetnije smještajne opcije</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 16px;">🤝</div>
+                            <h4 style="margin-bottom: 12px;">Pouzdanost</h4>
+                            <p style="color: var(--muted-foreground);">Na nas se možete osloniti u svakom trenutku</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 16px;">❤️</div>
+                            <h4 style="margin-bottom: 12px;">Gostoprimstvo</h4>
+                            <p style="color: var(--muted-foreground);">Vaš komfor i zadovoljstvo su naš prioritet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Zašto odabrati Croatia Apartments?</h3>
+                    <div style="max-width: 800px; margin: 0 auto;">
+                        <ul style="text-align: left; list-style: none; padding: 0;">
+                            <li style="display: flex; align-items: center; margin-bottom: 12px; font-size: 1.1rem;">
+                                ✅ <span style="margin-left: 12px;">Više od 5 godina iskustva u turizmu</span>
+                            </li>
+                            <li style="display: flex; align-items: center; margin-bottom: 12px; font-size: 1.1rem;">
+                                ✅ <span style="margin-left: 12px;">24/7 korisnička podrška</span>
+                            </li>
+                            <li style="display: flex; align-items: center; margin-bottom: 12px; font-size: 1.1rem;">
+                                ✅ <span style="margin-left: 12px;">Najbolje lokacije u Hrvatskoj</span>
+                            </li>
+                            <li style="display: flex; align-items: center; margin-bottom: 12px; font-size: 1.1rem;">
+                                ✅ <span style="margin-left: 12px;">Verificirani i inspektirani apartmani</span>
+                            </li>
+                            <li style="display: flex; align-items: center; margin-bottom: 12px; font-size: 1.1rem;">
+                                ✅ <span style="margin-left: 12px;">Lokalni savjeti i preporuke</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 60px;">
+                    <h1 style="font-size: 3rem; margin-bottom: 20px;">Kontakt</h1>
+                    <p style="font-size: 1.2rem; color: var(--muted-foreground);">
+                        Spremni smo odgovoriti na sva vaša pitanja
+                    </p>
+                </div>
+
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 60px;">
+                    <!-- Contact Form -->
+                    <div>
+                        <div class="card">
+                            <div class="card-content">
+                                <h3 style="margin-bottom: 20px;">Pošaljite nam poruku</h3>
+                                <form onsubmit="submitContact(event)">
+                                    <div class="form-group">
+                                        <label class="form-label">Ime i prezime</label>
+                                        <input type="text" class="form-input" name="name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Email adresa</label>
+                                        <input type="email" class="form-input" name="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Telefon (neobavezno)</label>
+                                        <input type="tel" class="form-input" name="phone">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Predmet</label>
+                                        <select class="form-input" name="subject" required>
+                                            <option value="">Odaberite predmet</option>
+                                            <option value="booking">Rezervacija apartmana</option>
+                                            <option value="info">Informacije o apartmanima</option>
+                                            <option value="support">Korisnička podrška</option>
+                                            <option value="other">Ostalo</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Poruka</label>
+                                        <textarea class="form-input" name="message" placeholder="Opišite vaš upit..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-full">
+                                        Pošaljite poruku
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div>
+                        <div style="margin-bottom: 40px;">
+                            <h3 style="margin-bottom: 24px;">Kontakt informacije</h3>
+                            
+                            <div style="margin-bottom: 30px;">
+                                <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                                    <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 16px;">📞</div>
+                                    <div>
+                                        <p style="font-weight: 600; margin-bottom: 4px;">Telefon</p>
+                                        <p style="color: var(--muted-foreground);">+385 21 123 456</p>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                                    <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 16px;">📧</div>
+                                    <div>
+                                        <p style="font-weight: 600; margin-bottom: 4px;">Email</p>
+                                        <p style="color: var(--muted-foreground);">info@croatia-apartments.hr</p>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                                    <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 16px;">📍</div>
+                                    <div>
+                                        <p style="font-weight: 600; margin-bottom: 4px;">Adresa</p>
+                                        <p style="color: var(--muted-foreground);">Obala Hrvatskog narodnog preporoda 10<br>21000 Split, Hrvatska</p>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: flex; align-items: center;">
+                                    <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 16px;">🕒</div>
+                                    <div>
+                                        <p style="font-weight: 600; margin-bottom: 4px;">Radno vrijeme</p>
+                                        <p style="color: var(--muted-foreground);">Ponedjeljak - Petak: 8:00 - 20:00<br>Vikend: 9:00 - 18:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: var(--muted); padding: 24px; border-radius: 12px;">
+                            <h4 style="margin-bottom: 12px;">Hitni kontakt</h4>
+                            <p style="color: var(--muted-foreground); margin-bottom: 12px;">
+                                Za hitne situacije i pomoć dostupni smo 24/7:
+                            </p>
+                            <p style="font-weight: 600; color: var(--primary);">
+                                📱 +385 98 765 4321
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <section class="section">
+            <div class="container">
+                <div style="max-width: 400px; margin: 0 auto;">
+                    <div class="card">
+                        <div class="card-content">
+                            <h2 style="text-align: center; margin-bottom: 24px;">Prijava</h2>
+                            <form onsubmit="submitLogin(event)">
+                                <div class="form-group">
+                                    <label class="form-label">Korisničko ime</label>
+                                    <input type="text" class="form-input" name="username" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Lozinka</label>
+                                    <input type="password" class="form-input" name="password" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">
+                                    Prijavite se
+                                </button>
+                            </form>
+                            <p style="text-align: center; margin-top: 16px; color: var(--muted-foreground); font-size: 0.9rem;">
+                                Admin pristup: <strong>admin / admin123</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Admin Page -->
+    <div id="admin" class="page">
+        <section class="section">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                    <h1 style="font-size: 2.5rem;">Admin Panel</h1>
+                    <button class="btn btn-secondary" onclick="logout()">Odjava</button>
+                </div>
+
+                <!-- Reservations -->
+                <div style="margin-bottom: 40px;">
+                    <h2 style="margin-bottom: 24px;">Rezervacije</h2>
+                    <div id="reservations-list">
+                        <div class="card admin-card">
+                            <div class="card-content">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                                    <div>
+                                        <h4>Ana Marić</h4>
+                                        <p style="color: var(--muted-foreground);">ana.maric@email.com</p>
+                                    </div>
+                                    <span class="status-pending">Na čekanju</span>
+                                </div>
+                                <p><strong>Apartman:</strong> Luksuzni apartman uz more</p>
+                                <p><strong>Datum:</strong> 15.06.2024 - 22.06.2024</p>
+                                <p><strong>Gosti:</strong> 2</p>
+                                <div style="margin-top: 16px;">
+                                    <button class="btn btn-primary" style="margin-right: 10px;" onclick="confirmReservation(this)">Potvrdi</button>
+                                    <button class="btn" style="background: #ef4444; color: white;" onclick="cancelReservation(this)">Otkaži</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card admin-card">
+                            <div class="card-content">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                                    <div>
+                                        <h4>Marko Novak</h4>
+                                        <p style="color: var(--muted-foreground);">marko.novak@email.com</p>
+                                    </div>
+                                    <span class="status-confirmed">Potvrđeno</span>
+                                </div>
+                                <p><strong>Apartman:</strong> Romantičan apartman s terasom</p>
+                                <p><strong>Datum:</strong> 20.06.2024 - 25.06.2024</p>
+                                <p><strong>Gosti:</strong> 2</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Availability & Pricing -->
+                <div>
+                    <h2 style="margin-bottom: 24px;">Upravljanje cijenama</h2>
+                    <div class="grid grid-3">
+                        <div class="card">
+                            <div class="card-content">
+                                <h4 style="margin-bottom: 16px;">Luksuzni apartman uz more</h4>
+                                <div class="form-group">
+                                    <label class="form-label">Cijena po noći (€)</label>
+                                    <input type="number" class="form-input" value="120" onchange="updatePrice(1, this.value)">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Status</label>
+                                    <select class="form-input" onchange="updateAvailability(1, this.value)">
+                                        <option value="available">Dostupan</option>
+                                        <option value="unavailable">Nedostupan</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-content">
+                                <h4 style="margin-bottom: 16px;">Romantičan apartman s terasom</h4>
+                                <div class="form-group">
+                                    <label class="form-label">Cijena po noći (€)</label>
+                                    <input type="number" class="form-input" value="95" onchange="updatePrice(2, this.value)">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Status</label>
+                                    <select class="form-input" onchange="updateAvailability(2, this.value)">
+                                        <option value="available">Dostupan</option>
+                                        <option value="unavailable">Nedostupan</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-content">
+                                <h4 style="margin-bottom: 16px;">Tradicionalni kameni apartman</h4>
+                                <div class="form-group">
+                                    <label class="form-label">Cijena po noći (€)</label>
+                                    <input type="number" class="form-input" value="85" onchange="updatePrice(3, this.value)">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Status</label>
+                                    <select class="form-input" onchange="updateAvailability(3, this.value)">
+                                        <option value="available">Dostupan</option>
+                                        <option value="unavailable">Nedostupan</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Confirmation Page -->
+    <div id="confirmation" class="page">
+        <div class="success-container">
+            <div style="max-width: 500px;">
+                <div class="success-icon">✓</div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 16px;">Rezervacija uspješna!</h1>
+                <p style="font-size: 1.1rem; color: var(--muted-foreground); margin-bottom: 24px;">
+                    Hvala vam na rezervaciji. Poslali smo vam potvrdu na email adresu.
+                </p>
+                <div style="background: var(--muted); padding: 24px; border-radius: 12px; margin-bottom: 24px;">
+                    <h3 style="margin-bottom: 12px;">Detalji rezervacije:</h3>
+                    <div id="booking-details">
+                        <!-- Details will be populated by JavaScript -->
+                    </div>
+                </div>
+                <p style="color: var(--muted-foreground); margin-bottom: 24px;">
+                    Naš tim će vam se javiti u roku od 24 sata za potvrdu rezervacije.
+                </p>
+                <button class="btn btn-primary" onclick="showPage('home')">
+                    Povratak na početnu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let isLoggedIn = false;
+        let currentBookingDetails = {};
+
+        // Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Remove active class from nav links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Add active class to corresponding nav link
+            const activeLink = document.querySelector(`a[href="#${pageId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Update URL hash
+            window.location.hash = pageId;
+        }
+
+        function showApartment(apartmentId) {
+            showPage(`apartment-${apartmentId}`);
+        }
+
+        // Form submissions
+        function submitBooking(event, apartmentId) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            const apartmentNames = {
+                1: 'Luksuzni apartman uz more',
+                2: 'Romantičan apartman s terasom', 
+                3: 'Tradicionalni kameni apartman'
+            };
+
+            currentBookingDetails = {
+                apartment: apartmentNames[apartmentId],
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                checkin: formData.get('checkin'),
+                checkout: formData.get('checkout'),
+                guests: formData.get('guests')
+            };
+
+            // Update confirmation page
+            const detailsDiv = document.getElementById('booking-details');
+            detailsDiv.innerHTML = `
+                <p><strong>Apartman:</strong> ${currentBookingDetails.apartment}</p>
+                <p><strong>Ime:</strong> ${currentBookingDetails.name}</p>
+                <p><strong>Email:</strong> ${currentBookingDetails.email}</p>
+                <p><strong>Telefon:</strong> ${currentBookingDetails.phone}</p>
+                <p><strong>Dolazak:</strong> ${new Date(currentBookingDetails.checkin).toLocaleDateString('hr-HR')}</p>
+                <p><strong>Odlazak:</strong> ${new Date(currentBookingDetails.checkout).toLocaleDateString('hr-HR')}</p>
+                <p><strong>Broj gostiju:</strong> ${currentBookingDetails.guests}</p>
+            `;
+
+            showPage('confirmation');
+        }
+
+        function submitContact(event) {
+            event.preventDefault();
+            alert('Poruka je uspješno poslana! Javit ćemo vam se u najkraćem mogućem roku.');
+            event.target.reset();
+        }
+
+        function submitLogin(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const username = formData.get('username');
+            const password = formData.get('password');
+
+            if (username === 'admin' && password === 'admin123') {
+                isLoggedIn = true;
+                showPage('admin');
+                alert('Uspješna prijava!');
+            } else {
+                alert('Pogrešno korisničko ime ili lozinka!');
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            showPage('home');
+            alert('Uspješna odjava!');
+        }
+
+        // Admin functions
+        function confirmReservation(button) {
+            const card = button.closest('.admin-card');
+            const status = card.querySelector('.status-pending');
+            if (status) {
+                status.textContent = 'Potvrđeno';
+                status.className = 'status-confirmed';
+                button.parentElement.style.display = 'none';
+                alert('Rezervacija je potvrđena!');
+            }
+        }
+
+        function cancelReservation(button) {
+            if (confirm('Jeste li sigurni da želite otkazati ovu rezervaciju?')) {
+                const card = button.closest('.admin-card');
+                card.remove();
+                alert('Rezervacija je otkazana!');
+            }
+        }
+
+        function updatePrice(apartmentId, newPrice) {
+            alert(`Cijena apartmana ${apartmentId} ažurirana na €${newPrice}/noć`);
+        }
+
+        function updateAvailability(apartmentId, status) {
+            const statusText = status === 'available' ? 'dostupan' : 'nedostupan';
+            alert(`Apartman ${apartmentId} je označen kao ${statusText}`);
+        }
+
+        // Initialize page based on hash
+        window.addEventListener('load', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash)) {
+                showPage(hash);
+            } else {
+                showPage('home');
+            }
+        });
+
+        // Handle back/forward navigation
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash)) {
+                showPage(hash);
+            }
+        });
+    </script>
+</body>
+ <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Croatia Apartments d.o.o. | Porečka 34, Tar, 52465, Hrvatska</p>
+            <p>OIB: 12345678901 | Tel: +385 21 123 456 | Email: info@croatia-apartments.hr</p>
+            <p>© 2024 Croatia Apartments. All rights reserved.</p>
+        </div>
+    </footer>
+</html>
